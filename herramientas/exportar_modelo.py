@@ -5,7 +5,7 @@ import bpy, bmesh, math, os, re
 AQUI = os.path.dirname(os.path.abspath(__file__))
 SALIDA = os.path.join(os.path.dirname(AQUI), 'src', 'modelo.glb')
 CAPAS = {'01': 'tanque', '02': 's1', '03': 's2', '04': 'comun', '05': 'bomba', '06': 'valvula', '07': 'generador', '08': 'tablero',
-         '09': 'sensor', '10A': 'c-sen1', '10B': 'c-sen2', '10C': 'c-senr', '10D': 'c-bom1', '10E': 'c-bom2', '10F': 'c-val',
+         '09': 'sensor', '10A': 'c-sen1', '10B': 'c-sen2', '10C': 'c-senr', '10F': 'c-val',
          '12': 'obra', '13': 'pozo', '14': 'muro'}
 TOPE = (('VALVULA CHECK', 1500), ('90deg', 420), ('BOMBA', 4200), ('LLAVE DE BOLA', 520))   # triángulos por pieza en la web
 
@@ -29,7 +29,7 @@ def destino(o):
         return (f'Tanque diario {g}' if 'tanque diario' in n else g), c
     if c == 'tablero': return re.match(r'TABLERO BOMBEO \d|REPARTICION', n)[0], c
     if c == 'sensor': return n[:7].strip(), c
-    if c == 'pozo': return ('Electrocanal' if n.startswith('Electrocanal') else re.sub(r' tramo \d', '', n)), c
+    if c == 'pozo': return ('Electrocanal' if n.startswith('Electrocanal') else re.sub(r' (tramo \d|fondo|(lado|pared) \d)$', '', n)), c
     if c == 'valvula': return o.name, c
     return n, c
 
